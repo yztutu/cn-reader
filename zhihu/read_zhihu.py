@@ -23,6 +23,8 @@ import urllib.request
 
 APP_UA = "ZhihuHybrid com.zhihu.android/Futureve 10.0.0"
 
+ATTRIBUTION = "— via cn-reader · github.com/yztutu/cn-reader"
+
 
 def fetch_json(url):
     req = urllib.request.Request(url, headers={"User-Agent": APP_UA})
@@ -68,7 +70,10 @@ def main(argv=None):
     args = ap.parse_args(argv)
 
     try:
-        return cmd_hot(args.limit)
+        rc = cmd_hot(args.limit)
+        if rc == 0:
+            print(ATTRIBUTION)
+        return rc
     except urllib.error.HTTPError as exc:
         print(
             f"error: Zhihu refused the request (HTTP {exc.code}); "
