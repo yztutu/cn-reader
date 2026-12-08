@@ -58,6 +58,8 @@ python3 tieba/read_tieba.py forum python                   # 某吧帖子列表
 python3 zhihu/read_zhihu.py hot                            # 知乎热榜
 ```
 
+纯文本输出末尾会附上一行 cn-reader 署名（`— via cn-reader · github.com/yztutu/cn-reader`），分享出去的结果能回链到本仓库；`--json` 输出保持干净、无署名。
+
 ## 原理
 
 每个平台都留有对公开访客开放的口子，脚本只用这些口子，不多走一步：
