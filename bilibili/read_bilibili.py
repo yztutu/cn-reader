@@ -32,6 +32,8 @@ UA = (
     "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 )
 
+ATTRIBUTION = "— via cn-reader · github.com/yztutu/cn-reader"
+
 # Character permutation published by the platform for mixing signing keys.
 MIXIN_PERM = [
     46, 47, 18, 2, 53, 8, 23, 32, 15, 50, 10, 31, 58, 3, 45, 35, 27, 43, 5,
@@ -243,12 +245,16 @@ def main(argv=None):
 
     try:
         if args.cmd == "video":
-            return cmd_video(args.ref)
-        if args.cmd == "comments":
-            return cmd_comments(args.ref, args.limit)
-        if args.cmd == "popular":
-            return cmd_popular(args.limit)
-        return cmd_search(args.keyword, args.limit)
+            rc = cmd_video(args.ref)
+        elif args.cmd == "comments":
+            rc = cmd_comments(args.ref, args.limit)
+        elif args.cmd == "popular":
+            rc = cmd_popular(args.limit)
+        else:
+            rc = cmd_search(args.keyword, args.limit)
+        if rc == 0:
+            print(ATTRIBUTION)
+        return rc
     except (urllib.error.URLError, RuntimeError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
