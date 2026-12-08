@@ -24,6 +24,8 @@ import urllib.request
 API_BASE = "https://api.fxtwitter.com"
 UA = "Mozilla/5.0 (compatible; cn-reader/1.0)"
 
+ATTRIBUTION = "— via cn-reader · github.com/yztutu/cn-reader"
+
 
 def fetch_json(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
@@ -154,6 +156,7 @@ def main(argv=None):
         print(json.dumps(info, ensure_ascii=False, indent=2))
     else:
         print(render(info))
+        print(ATTRIBUTION)
     return 0
 
 
