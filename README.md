@@ -142,6 +142,8 @@ python3 tieba/read_tieba.py forum python
 python3 zhihu/read_zhihu.py hot
 ```
 
+Plain-text output ends with a one-line cn-reader attribution (`— via cn-reader · github.com/yztutu/cn-reader`) so shared results link back; `--json` output stays clean.
+
 ## How it works
 
 Each platform exposes *some* public surface; the scripts use exactly
