@@ -31,6 +31,8 @@ APP_UA = "bdtb for Android 12.35.1.0"
 # open-source clients); it is an app-level constant, not a user secret.
 SIGN_SUFFIX = "tiebaclient!!!"
 
+ATTRIBUTION = "— via cn-reader · github.com/yztutu/cn-reader"
+
 BASE_PARAMS = {
     "_client_type": "2",
     "_client_version": "12.35.1.0",
@@ -176,8 +178,12 @@ def main(argv=None):
 
     try:
         if args.cmd == "thread":
-            return cmd_thread(args.ref, args.limit)
-        return cmd_forum(args.name, args.limit)
+            rc = cmd_thread(args.ref, args.limit)
+        else:
+            rc = cmd_forum(args.name, args.limit)
+        if rc == 0:
+            print(ATTRIBUTION)
+        return rc
     except (urllib.error.URLError, RuntimeError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
