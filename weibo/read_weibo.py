@@ -29,6 +29,8 @@ DESKTOP_UA = (
     "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 )
 
+ATTRIBUTION = "— via cn-reader · github.com/yztutu/cn-reader"
+
 
 def fetch_json(url, referer=None):
     headers = {"User-Agent": DESKTOP_UA}
@@ -120,8 +122,12 @@ def main(argv=None):
 
     try:
         if args.cmd == "hot":
-            return cmd_hot(args.limit)
-        return cmd_post(args.ref)
+            rc = cmd_hot(args.limit)
+        else:
+            rc = cmd_post(args.ref)
+        if rc == 0:
+            print(ATTRIBUTION)
+        return rc
     except (urllib.error.URLError, RuntimeError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
