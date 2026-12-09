@@ -1,5 +1,7 @@
 # cn-reader
 
+[![GitHub stars](https://img.shields.io/github/stars/yztutu/cn-reader)](https://github.com/yztutu/cn-reader/stargazers) [![GitHub forks](https://img.shields.io/github/forks/yztutu/cn-reader)](https://github.com/yztutu/cn-reader/network/members) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **Give your AI assistant eyes on Chinese platforms.**
 Read public content from **X, Weibo, Bilibili, Tieba and Zhihu** — no login, no API keys, zero dependencies (pure Python standard library).
 
@@ -11,6 +13,14 @@ spot. cn-reader fills it with one small, honest tool per platform:
 each folder is a self-contained **skill** (`SKILL.md` for the agent +
 one runnable script), so an agent can pick up exactly the platform it
 needs.
+
+## One-line install — copy this to your AI assistant
+
+```text
+Install the cn-reader skills from https://github.com/yztutu/cn-reader, check which platforms work, then show me today's Weibo hot search.
+```
+
+Works with Claude Code and any harness that reads `SKILL.md` files. No login, no API keys, no pip installs — Python 3.9+ only.
 
 ## Demo (real output, captured 2026-12-08)
 
@@ -177,6 +187,10 @@ access controls, and does not collect personal data. Use it for
 personal reading, research and agent assistance; respect each
 platform's terms of service and your local laws. Platform interfaces
 change without notice; when one breaks, the script will say so.
+
+## Star history
+
+[![Star History Chart](https://api.star-history.com/svg?repos=yztutu/cn-reader&type=Date)](https://star-history.com/#yztutu/cn-reader&Date)
 
 ## License
 
