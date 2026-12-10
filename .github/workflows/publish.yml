@@ -1,0 +1,88 @@
+name: Publish to PyPI
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and smoke-test distributions
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify release tag matches package version
+        if: github.event_name == 'release'
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os
+          import tomllib
+
+          with open("pyproject.toml", "rb") as fh:
+              version = tomllib.load(fh)["project"]["version"]
+          expected = f"v{version}"
+          actual = os.environ["GITHUB_REF_NAME"]
+          if actual != expected:
+              raise SystemExit(f"release tag {actual!r} does not match {expected!r}")
+          PY
+
+      - name: Install build tools
+        run: python -m pip install --upgrade build twine
+
+      - name: Build sdist and wheel
+        run: python -m build
+
+      - name: Check distribution metadata
+        run: python -m twine check dist/*
+
+      - name: Smoke-test the wheel in a clean virtual environment
+        shell: bash
+        run: |
+          python -m venv /tmp/cn-reader-smoke
+          /tmp/cn-reader-smoke/bin/python -m pip install --upgrade pip
+          /tmp/cn-reader-smoke/bin/python -m pip install dist/*.whl
+          /tmp/cn-reader-smoke/bin/cn-reader --help
+          /tmp/cn-reader-smoke/bin/cn-reader --version
+          /tmp/cn-reader-smoke/bin/cn-reader x --help
+          /tmp/cn-reader-smoke/bin/cn-reader weibo --help
+          /tmp/cn-reader-smoke/bin/cn-reader bilibili --help
+          /tmp/cn-reader-smoke/bin/cn-reader tieba --help
+          /tmp/cn-reader-smoke/bin/cn-reader zhihu --help
+          test -f "$(/tmp/cn-reader-smoke/bin/cn-reader skills)/x/SKILL.md"
+
+      - name: Upload distributions for the publish job
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-package-distributions
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    name: Publish to PyPI
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/cn-reader
+    permissions:
+      id-token: write
+    steps:
+      - name: Download distributions
+        uses: actions/download-artifact@v4
+        with:
+          name: python-package-distributions
+          path: dist/
+
+      - name: Publish package distributions to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
