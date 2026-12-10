@@ -1,0 +1,88 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cn-reader"
+version = "0.1.0"
+description = "Read public content from X, Weibo, Bilibili, Tieba and Zhihu — no login, no API keys."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "yztutu" },
+]
+keywords = [
+    "bilibili",
+    "china",
+    "chinese-platforms",
+    "cli",
+    "tieba",
+    "twitter",
+    "weibo",
+    "x",
+    "zhihu",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Natural Language :: Chinese (Simplified)",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/yztutu/cn-reader"
+Repository = "https://github.com/yztutu/cn-reader"
+Issues = "https://github.com/yztutu/cn-reader/issues"
+
+[project.scripts]
+cn-reader = "cn_reader.cli:main"
+cn-reader-x = "cn_reader.read_x:main"
+cn-reader-weibo = "cn_reader.read_weibo:main"
+cn-reader-bilibili = "cn_reader.read_bilibili:main"
+cn-reader-tieba = "cn_reader.read_tieba:main"
+cn-reader-zhihu = "cn_reader.read_zhihu:main"
+
+# Keep the existing skill folders and script paths untouched. Hatchling maps
+# those exact files into the installable cn_reader package at build time.
+[tool.hatch.build.targets.sdist]
+only-include = [
+    "src/cn_reader",
+    "x",
+    "weibo",
+    "bilibili",
+    "tieba",
+    "zhihu",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "CONTRIBUTING.md",
+    ".github/workflows/publish.yml",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cn_reader"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"x/read_x.py" = "cn_reader/read_x.py"
+"weibo/read_weibo.py" = "cn_reader/read_weibo.py"
+"bilibili/read_bilibili.py" = "cn_reader/read_bilibili.py"
+"tieba/read_tieba.py" = "cn_reader/read_tieba.py"
+"zhihu/read_zhihu.py" = "cn_reader/read_zhihu.py"
+"x/SKILL.md" = "cn_reader/skills/x/SKILL.md"
+"weibo/SKILL.md" = "cn_reader/skills/weibo/SKILL.md"
+"bilibili/SKILL.md" = "cn_reader/skills/bilibili/SKILL.md"
+"tieba/SKILL.md" = "cn_reader/skills/tieba/SKILL.md"
+"zhihu/SKILL.md" = "cn_reader/skills/zhihu/SKILL.md"
