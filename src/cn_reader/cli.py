@@ -15,9 +15,13 @@ PLATFORMS = {
     "bilibili": "cn_reader.read_bilibili",
     "tieba": "cn_reader.read_tieba",
     "zhihu": "cn_reader.read_zhihu",
+    "v2ex": "cn_reader.read_v2ex",
+    "baidu": "cn_reader.read_baidu",
+    "toutiao": "cn_reader.read_toutiao",
 }
 
 USAGE = """usage: cn-reader <platform> [platform arguments]
+       cn-reader mcp
        cn-reader skills
        cn-reader --version
 
@@ -29,6 +33,10 @@ platforms:
   bilibili  read Bilibili video info, comments, popular chart, or search
   tieba     read a Tieba thread or forum thread list
   zhihu     read the Zhihu hot list
+  v2ex      read V2EX hot or latest topics
+  baidu     read the Baidu hot-search chart
+  toutiao   read the Toutiao hot board
+  mcp       run as an MCP server on stdio (for Claude Desktop, Cursor, ...)
   skills    print the installed SKILL.md directory
 
 Run `cn-reader <platform> --help` for platform-specific options.
@@ -49,6 +57,11 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     platform = args.pop(0)
+
+    if platform == "mcp":
+        from cn_reader.mcp_server import main as mcp_main
+
+        return int(mcp_main(args))
 
     if platform == "skills":
         from importlib.resources import files
