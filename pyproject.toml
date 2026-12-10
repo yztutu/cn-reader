@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "cn-reader"
-version = "0.1.0"
-description = "Read public content from X, Weibo, Bilibili, Tieba and Zhihu — no login, no API keys."
+version = "0.2.0"
+description = "Read the Chinese internet from your AI assistant: X, Weibo, Bilibili, Tieba, Zhihu, V2EX, Baidu and Toutiao — no login, no API keys. CLI + MCP server + agent skills."
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"
@@ -23,6 +23,11 @@ keywords = [
     "weibo",
     "x",
     "zhihu",
+    "v2ex",
+    "baidu",
+    "toutiao",
+    "mcp",
+    "model-context-protocol",
 ]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -54,6 +59,9 @@ cn-reader-weibo = "cn_reader.read_weibo:main"
 cn-reader-bilibili = "cn_reader.read_bilibili:main"
 cn-reader-tieba = "cn_reader.read_tieba:main"
 cn-reader-zhihu = "cn_reader.read_zhihu:main"
+cn-reader-v2ex = "cn_reader.read_v2ex:main"
+cn-reader-baidu = "cn_reader.read_baidu:main"
+cn-reader-toutiao = "cn_reader.read_toutiao:main"
 
 # Keep the existing skill folders and script paths untouched. Hatchling maps
 # those exact files into the installable cn_reader package at build time.
@@ -65,6 +73,10 @@ only-include = [
     "bilibili",
     "tieba",
     "zhihu",
+    "v2ex",
+    "baidu",
+    "toutiao",
+    "CHANGELOG.md",
     "README.md",
     "README.zh-CN.md",
     "LICENSE",
@@ -81,8 +93,14 @@ packages = ["src/cn_reader"]
 "bilibili/read_bilibili.py" = "cn_reader/read_bilibili.py"
 "tieba/read_tieba.py" = "cn_reader/read_tieba.py"
 "zhihu/read_zhihu.py" = "cn_reader/read_zhihu.py"
+"v2ex/read_v2ex.py" = "cn_reader/read_v2ex.py"
+"baidu/read_baidu.py" = "cn_reader/read_baidu.py"
+"toutiao/read_toutiao.py" = "cn_reader/read_toutiao.py"
 "x/SKILL.md" = "cn_reader/skills/x/SKILL.md"
 "weibo/SKILL.md" = "cn_reader/skills/weibo/SKILL.md"
 "bilibili/SKILL.md" = "cn_reader/skills/bilibili/SKILL.md"
 "tieba/SKILL.md" = "cn_reader/skills/tieba/SKILL.md"
 "zhihu/SKILL.md" = "cn_reader/skills/zhihu/SKILL.md"
+"v2ex/SKILL.md" = "cn_reader/skills/v2ex/SKILL.md"
+"baidu/SKILL.md" = "cn_reader/skills/baidu/SKILL.md"
+"toutiao/SKILL.md" = "cn_reader/skills/toutiao/SKILL.md"
