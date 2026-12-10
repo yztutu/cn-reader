@@ -1,5 +1,6 @@
 # cn-reader
 
+[![PyPI](https://img.shields.io/pypi/v/cn-reader)](https://pypi.org/project/cn-reader/)
 [![GitHub stars](https://img.shields.io/github/stars/yztutu/cn-reader)](https://github.com/yztutu/cn-reader/stargazers)
 [![GitHub forks](https://img.shields.io/github/forks/yztutu/cn-reader)](https://github.com/yztutu/cn-reader/network/members)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
