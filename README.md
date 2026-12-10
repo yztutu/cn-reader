@@ -1,6 +1,19 @@
 # cn-reader
 
-[![GitHub stars](https://img.shields.io/github/stars/yztutu/cn-reader)](https://github.com/yztutu/cn-reader/stargazers) [![GitHub forks](https://img.shields.io/github/forks/yztutu/cn-reader)](https://github.com/yztutu/cn-reader/network/members) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/yztutu/cn-reader)](https://github.com/yztutu/cn-reader/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/yztutu/cn-reader)](https://github.com/yztutu/cn-reader/network/members)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Zero dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen)](#)
+[![Last commit](https://img.shields.io/github/last-commit/yztutu/cn-reader)](https://github.com/yztutu/cn-reader/commits)
+[![Issues](https://img.shields.io/github/issues/yztutu/cn-reader)](https://github.com/yztutu/cn-reader/issues)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-ff69b4.svg)](https://github.com/yztutu/cn-reader/pulls)
+
+![X](https://img.shields.io/badge/X-supported-000000?logo=x&logoColor=white)
+![Weibo](https://img.shields.io/badge/%E5%BE%AE%E5%8D%9A-supported-E6162D)
+![Bilibili](https://img.shields.io/badge/Bilibili-supported-00A1D6?logo=bilibili&logoColor=white)
+![Tieba](https://img.shields.io/badge/%E8%B4%B4%E5%90%A7-supported-3388FF)
+![Zhihu](https://img.shields.io/badge/%E7%9F%A5%E4%B9%8E-supported-0066FF)
 
 **Give your AI assistant eyes on Chinese platforms.**
 Read public content from **X, Weibo, Bilibili, Tieba and Zhihu** — no login, no API keys, zero dependencies (pure Python standard library).
