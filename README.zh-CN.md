@@ -1,99 +1,125 @@
 # cn-reader（中文说明）
 
-**让你的 AI 助手读懂中文平台。**
-免登录、无需任何密钥、零依赖（纯 Python 标准库），读取 **X、微博、B站、贴吧、知乎** 的公开内容。
+[![PyPI](https://img.shields.io/pypi/v/cn-reader)](https://pypi.org/project/cn-reader/)
+[![GitHub stars](https://img.shields.io/github/stars/yztutu/cn-reader)](https://github.com/yztutu/cn-reader/stargazers)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Zero dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen)](#)
+
+**让 AI 助手读懂中文互联网。**
+免登录、无需任何密钥、零依赖（纯 Python 标准库），读取 **X、微博、
+B站、贴吧、知乎、V2EX、百度热搜、今日头条** 的公开内容。
 
 English: [README.md](README.md)
 
 AI 助手能读 Reddit、能看 YouTube，唯独中文互联网是块盲区——而这里
-才是十亿人真正说话的地方。cn-reader 就是来补这块的：一个平台一个
-小工具，每个文件夹都是一个自包含的**技能包**（给助手看的 SKILL.md
-+ 一个能直接跑的脚本），助手需要哪个平台就装哪个。
+才是十亿人真正说话的地方。cn-reader 三种用法，任选其一：
 
-## 一句话安装——复制给你的 AI 助手
+- **MCP 服务器**：接进 Claude Desktop、Cursor 等 MCP 客户端，直接问
+  "今天中国在热议什么？"
+- **命令行**：一个平台一条命令，输出干净的纯文本。
+- **技能包**：每个平台一个文件夹（SKILL.md + 一个能直接跑的脚本），
+  给 Claude Code 这类助手用。
+
+## 快速开始
+
+```bash
+pip install cn-reader        # 或免安装：uvx cn-reader --help
+cn-reader weibo hot          # 微博热搜
+cn-reader baidu hot          # 百度热搜
+cn-reader v2ex hot           # V2EX 热门主题
+cn-reader x https://x.com/jack/status/20
+```
+
+### MCP 服务器（Claude Desktop / Cursor）
+
+把下面这段加进 MCP 客户端配置（用 uvx 免安装）：
+
+```json
+{
+  "mcpServers": {
+    "cn-reader": {
+      "command": "uvx",
+      "args": ["cn-reader", "mcp"]
+    }
+  }
+}
+```
+
+Claude Desktop 放进 `claude_desktop_config.json`；Cursor 放进
+`.cursor/mcp.json`。然后就能问助手"知乎热榜有什么""帮我看看这个
+B站视频"。
+
+### 技能包（Claude Code 等）
+
+把这句话复制给你的 AI 助手：
 
 ```text
 帮我装好 cn-reader 技能包（https://github.com/yztutu/cn-reader），检查哪些平台能用，然后给我看今天的微博热搜。
 ```
 
-支持 Claude Code 等能读 SKILL.md 的助手。免登录、无密钥、不用 pip，只需 Python 3.9+。
+每个平台文件夹（`x/`、`weibo/`、`bilibili/`、`tieba/`、`zhihu/`、
+`v2ex/`、`baidu/`、`toutiao/`）里有一份 SKILL.md 说明何时使用，外加
+一个独立脚本。pip 安装后技能包也在包里，`cn-reader skills` 打印目录。
 
-## 能干什么（全部实测过）
+## 能读什么
 
-| 平台 | 能读什么 | 状态 |
-|---|---|---|
-| X（推特） | 单条帖子 + 长文 Article：全文、作者、数据、媒体链接 | ✅ 已实测 |
-| 微博 | 热搜榜 | ✅ 已实测 |
-| 微博 | 单条帖子 | ⚠️ 受限：微博把单帖放在浏览器访客验证后面，脚本过不去（详见 weibo/SKILL.md） |
-| B站 | 视频信息与数据、热门评论、热门榜、关键词搜索 | ✅ 已实测 |
-| 贴吧 | 帖子正文（按楼层、带作者）、各吧帖子列表 | ✅ 已实测 |
-| 知乎 | 热榜（带热度值和摘要） | ✅ 已实测 |
-| 小红书 | — | ❌ 不支持：公开读取需要登录态 |
+| 平台 | 命令行 | MCP 工具 | 能读什么 |
+|---|---|---|---|
+| X | `cn-reader x <url>` | `read_x_post` | 单条帖子 / 长文：作者、正文、数据 |
+| 微博 | `cn-reader weibo hot` | `weibo_hot_search` | 热搜榜（带热度值） |
+| B站 | `cn-reader bilibili video/search/popular` | `bilibili_video`、`bilibili_search`、`bilibili_popular` | 视频信息、关键词搜索、热门榜 |
+| 贴吧 | `cn-reader tieba thread/forum` | `tieba_thread`、`tieba_forum` | 帖子正文与回复、各吧帖子列表 |
+| 知乎 | `cn-reader zhihu hot` | `zhihu_hot` | 热榜（带热度值和摘要） |
+| V2EX | `cn-reader v2ex hot/latest` | `v2ex_hot` | 热门 / 最新主题 |
+| 百度 | `cn-reader baidu hot` | `baidu_hot` | 实时热搜榜 |
+| 头条 | `cn-reader toutiao hot` | `toutiao_hot` | 热榜（带热度值） |
 
-主 README 里的演示输出都是 2026-12-08 真实跑出来的结果。做不到的
-就明说做不到——文档里写清、脚本报错时也说清，绝不糊弄。
+`cn-reader <平台> --help` 看各平台选项。只读公开内容；平台拒绝匿名
+请求时，工具会如实报错，不会打印垃圾。
 
-## 安装
+## 真实输出示例
 
-只需要 Python 3.9 以上，不用 pip 装任何东西，不用注册、不用密钥。
+2026-12-10 实测抓取（仅截断行数）：
 
-```bash
-git clone https://github.com/yztutu/cn-reader.git
+```text
+$ cn-reader toutiao hot --limit 3
+今日头条热榜 Toutiao Hot Board
+========================================
+ 1. 适当提高退休人员基本养老金  (20600621)
+    https://www.toutiao.com/trending/7716920605758373930/
+ 2. 纽约华人靠不好惹的穿搭默默自保  (18640212)
+    https://www.toutiao.com/trending/7717671110951341604/
+ 3. 25年来中国“朋友圈”越来越大  (16866362)
+    https://www.toutiao.com/article/7717603121920311851
 ```
 
-**当技能包用**（Claude Code 等支持技能的助手）：把平台文件夹复制
-到技能目录，例如：
-
-```bash
-cp -r cn-reader/x cn-reader/weibo cn-reader/bilibili \
-      cn-reader/tieba cn-reader/zhihu ~/.claude/skills/
+```text
+$ cn-reader baidu hot --limit 3
+百度热搜 Baidu Hot Search
+========================================
+ 1. 中央经济工作会议在北京举行 [置顶]
+ 2. 中央定调生育政策
+ 3. 中央明确明年继续提高养老金
 ```
 
-**当普通脚本用**：直接跑，例如
-`python3 bilibili/read_bilibili.py search "周杰伦"`。
+## 如实说明的限制
 
-## 用法速查
+- **只读公开内容**：免登录、无 cookie、不碰隐私数据，需要账号的
+  内容不在范围内。
+- **匿名访问有平台限流**：同一 IP 用得太猛会被临时拒绝，工具会报
+  HTTP 状态码；等一等再试，别硬刷。
+- **微博单条帖子**目前被平台的匿名访问墙挡住，热搜榜可用；工具
+  输出里会明说，不藏着。
+- **小红书**不支持：公开读取需要登录态。
+- 平台接口会变，坏了就在这里修；欢迎提 issue 和 PR。
 
-```bash
-python3 x/read_x.py https://x.com/<用户>/status/<帖子号>   # X 帖子/长文
-python3 weibo/read_weibo.py hot                            # 微博热搜
-python3 bilibili/read_bilibili.py video BV1QjkDzQEoq       # B站视频信息
-python3 bilibili/read_bilibili.py comments BV1QjkDzQEoq    # B站热门评论
-python3 bilibili/read_bilibili.py popular                  # B站热门榜
-python3 bilibili/read_bilibili.py search "周杰伦"           # B站搜索
-python3 tieba/read_tieba.py thread 6259173929              # 贴吧帖子
-python3 tieba/read_tieba.py forum python                   # 某吧帖子列表
-python3 zhihu/read_zhihu.py hot                            # 知乎热榜
-```
+## 开发
 
-纯文本输出末尾会附上一行 cn-reader 署名（`— via cn-reader · github.com/yztutu/cn-reader`），分享出去的结果能回链到本仓库；`--json` 输出保持干净、无署名。
-
-## 原理
-
-每个平台都留有对公开访客开放的口子，脚本只用这些口子，不多走一步：
-
-- **X**：链接预览用的公开 FxTwitter 接口
-- **微博**：公开的热搜榜接口
-- **B站**：公开 Web 接口；需要的 wbi 签名用平台自己公开的值在本地算
-- **贴吧**：手机客户端给匿名访客用的公开接口（网页版对脚本访客基本全挡）
-- **知乎**：App 侧公开的热榜接口
-
-每个工具互相独立，一个平台挂了不影响其他平台。
-
-## 路线图
-
-- 知乎：单个回答、文章读取
-- 微博：单帖——如果以后出现脚本能走的公开路线
-- 小红书：只有出现免登录公开路线才做，绝不碰凭证套路
-- 抖音：公开视频信息，评估中
-
-## 声明
-
-本工具只读**公开可见**的内容，就是任何访客打开页面能看到的东西。
-不登录、不绕付费墙和访问控制、不收集个人数据。请用于个人阅读、
-研究和助手辅助，并遵守各平台的服务条款和当地法律。平台接口随时
-可能变动，坏了脚本会直说。
+Python 3.9+，零依赖。每个平台脚本也能在仓库里独立运行
+（`python3 weibo/read_weibo.py hot`）。见
+[CONTRIBUTING.md](CONTRIBUTING.md) 与 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 许可证
 
-MIT，见 [LICENSE](LICENSE)。
+[MIT](LICENSE)
