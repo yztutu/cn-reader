@@ -136,6 +136,26 @@ just setting up my twttr
 https://x.com/jack/status/20
 ```
 
+## How it's different
+
+- **No account, no key, no cookies** — most Chinese-platform readers
+  need a login session or an API key; cn-reader only reads what is
+  already public, so there is nothing to register and nothing to leak.
+- **Built for the Chinese internet, not adapted to it** — Weibo, Zhihu,
+  Bilibili, Tieba, V2EX, Baidu and Toutiao hot lists and posts, plus X,
+  in one tool instead of eight separate scrapers.
+- **Three ways in, one install** — the same package is an MCP server
+  for Claude Desktop / Cursor, a plain CLI, and a set of agent skills
+  for Claude Code style harnesses.
+- **Zero dependencies** — pure Python standard library, so
+  `uvx cn-reader mcp` works on a clean machine with nothing to build.
+- **Honest about limits** — when a platform refuses anonymous access,
+  the output says so (see below) instead of returning empty or
+  fabricated results.
+
+If cn-reader helped your assistant read something it could not read
+before, a star helps other people find it.
+
 ## Honest limits
 
 - **Public content only.** No login, no cookies, no private data — by
